@@ -49,7 +49,7 @@ interface SceneCanvasProps {
 export function SceneCanvas({
   settings,
   labId = "silicon-foundry",
-  heightClass = "h-[330px] sm:h-[380px]",
+  heightClass = "h-[260px] sm:h-[340px] lg:h-[380px]",
   target = [0, 0, 0],
   milestoneActive = false,
   children,
@@ -61,7 +61,7 @@ export function SceneCanvas({
 
   return (
     <div
-      className={`relative w-full ${heightClass} rounded-xl bg-[#e9f0f7] border border-slate-300 overflow-hidden`}
+      className={`relative w-full ${heightClass} rounded-xl bg-[#e9f0f7] border border-slate-300 overflow-hidden touch-none`}
     >
       <Canvas
         shadows={q.shadows}

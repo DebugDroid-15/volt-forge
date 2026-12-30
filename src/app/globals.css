@@ -16,6 +16,26 @@ body {
   color: var(--vf-text);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Mobile touch-friendly sliders & KaTeX overflow safety */
+@media (pointer: coarse) {
+  input[type="range"] {
+    min-height: 28px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
 }
 
 .font-mono-tech {

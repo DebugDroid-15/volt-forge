@@ -8,6 +8,7 @@ import {
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
+  ChevronDown,
   FlaskConical,
 } from "lucide-react";
 import { ChapterContent, CourseCurriculum, LearningBadge } from "@/types/learning";
@@ -52,6 +53,7 @@ export function CourseReader({ course, chapter }: CourseReaderProps) {
   } = useLearningStore();
 
   const [newBadge, setNewBadge] = useState<LearningBadge | null>(null);
+  const [mobileChaptersOpen, setMobileChaptersOpen] = useState(false);
 
   const chapterKey = makeChapterKey(course.id, chapter.id);
   const isBookmarked = bookmarks.includes(chapterKey);
@@ -90,8 +92,26 @@ export function CourseReader({ course, chapter }: CourseReaderProps) {
             <ArrowLeft className="w-3.5 h-3.5" />
             {course.code} Syllabus
           </Link>
-          <div className="text-sm font-bold text-slate-900">{course.title}</div>
-          <div className="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-sm font-bold text-slate-900">{course.title}</div>
+            <button
+              type="button"
+              onClick={() => setMobileChaptersOpen((v) => !v)}
+              className="lg:hidden px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-mono-tech font-semibold text-slate-700 flex items-center gap-1 shrink-0"
+            >
+              Ch.{chapter.number}/{course.chapters.length}
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  mobileChaptersOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+          <div
+            className={`space-y-1 max-h-[60vh] overflow-y-auto pr-1 ${
+              mobileChaptersOpen ? "block" : "hidden lg:block"
+            }`}
+          >
             {course.chapters.map((ch) => {
               const active = ch.id === chapter.id;
               const done = isChapterCompleted(

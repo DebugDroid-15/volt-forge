@@ -47,15 +47,15 @@ export function InspectionControls({
   };
 
   const btn = (active: boolean) =>
-    `px-2 py-1 rounded text-[10px] font-mono-tech border flex items-center gap-1 transition ${
+    `px-2 py-1.5 sm:py-1 min-h-[30px] sm:min-h-0 rounded text-[10px] font-mono-tech border flex items-center gap-1 transition touch-manipulation ${
       active
         ? "bg-sky-600 border-sky-600 text-white"
         : "bg-white border-slate-300 text-slate-700 hover:border-sky-400"
     }`;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-1.5 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5">
-      <div className="flex items-center gap-1">
+    <div className="flex flex-wrap items-center justify-between gap-1.5 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5">
+      <div className="flex flex-wrap items-center gap-1">
         {(["iso", "top", "side", "micro"] as CameraPreset[]).map((p) => (
           <button
             key={p}

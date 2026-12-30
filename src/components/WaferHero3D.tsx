@@ -57,11 +57,11 @@ function SiliconWaferMesh() {
 
 export function WaferHero3D() {
   return (
-    <div className="w-full h-[320px] sm:h-[380px] rounded-2xl vf-panel overflow-hidden relative bg-[#e8eff7]">
+    <div className="w-full h-[260px] sm:h-[360px] lg:h-[380px] rounded-2xl vf-panel overflow-hidden relative bg-[#e8eff7] touch-none">
       <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-white/90 border border-slate-300 text-[10px] font-mono-tech text-slate-700 shadow-sm">
         3D WAFER VIEW · DRAG TO ORBIT
       </div>
-      <Canvas camera={{ position: [0, 2.5, 4.2], fov: 42 }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.5, 4.2], fov: 42 }}>
         <color attach="background" args={["#e8eff7"]} />
         <ambientLight intensity={0.95} />
         <directionalLight position={[4, 6, 4]} intensity={1.7} color="#ffffff" />
