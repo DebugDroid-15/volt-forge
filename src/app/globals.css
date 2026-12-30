@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --vf-bg: #f3f6fa;
+  --vf-surface: #ffffff;
+  --vf-surface-elevated: #f8fafc;
+  --vf-border: #cbd5e1;
+  --vf-accent: #0284c7;
+  --vf-accent-bright: #0891b2;
+  --vf-text: #0f172a;
+  --vf-muted: #475569;
+}
+
+body {
+  background-color: var(--vf-bg);
+  color: var(--vf-text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle engineering graph-paper / cleanroom grid */
+.bg-wafer-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.vf-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.vf-glow-cyan {
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
+}
+
+@keyframes vf-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes vf-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vf-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes vf-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes vf-wave-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vf-marquee {
+  animation: vf-marquee 34s linear infinite;
+}
+
+.animate-vf-marquee-reverse {
+  animation: vf-marquee-reverse 38s linear infinite;
+}
+
+.animate-vf-float {
+  animation: vf-float 5.5s ease-in-out infinite;
+}
+
+.animate-vf-dash {
+  stroke-dasharray: 8 8;
+  animation: vf-dash-flow 1.8s linear infinite;
+}
+
+.animate-vf-wave {
+  animation: vf-wave-shift 6s linear infinite;
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}

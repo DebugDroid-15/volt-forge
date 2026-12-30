@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.vercel
+.agent/
+.agents/
+.gemini/
+.gsd/
+coverage/
+*.log

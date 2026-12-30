@@ -1,0 +1,41 @@
+{
+  "name": "volt-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VOLT FORGE — Engineering Beyond the Circuit: Interactive semiconductor fabrication, device physics, digital logic, VLSI, and chip architecture simulator.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/katex": "^0.16.8",
+    "katex": "^0.19.4",
+    "lucide-react": "^0.511.0",
+    "next": "^16.5.3",
+    "pixi.js": "^8.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "three": "^0.175.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
