@@ -18,7 +18,6 @@ VOLT FORGE is a full-stack educational simulation and textbook learning platform
 7. [Gamification, Missions & Persistence](#gamification-missions--persistence)
 8. [Scientific Scope & Model Disclaimers](#scientific-scope--model-disclaimers)
 9. [Repository Structure](#repository-structure)
-10. [Local Development, Testing & Vercel Deployment](#local-development-testing--vercel-deployment)
 
 ---
 
@@ -176,39 +175,3 @@ VoltForge/
     ├── store/ & stores/          # Zustand state management & local persistence
     └── types/                    # TypeScript interfaces for labs, progression, and learning academy
 ```
-
----
-
-## Local Development, Testing & Vercel Deployment
-
-### Prerequisites
-- **Node.js** 20+ and **npm**
-
-### Setup & Commands
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start local development server (http://localhost:3000)
-npm run dev
-
-# 3. Run unit & curriculum QA tests (Vitest)
-npm test
-
-# 4. Run TypeScript static type checking
-npm run typecheck
-
-# 5. Run ESLint
-npm run lint
-
-# 6. Build production bundle & start production server
-npm run build
-npm run start
-```
-
-### Vercel Deployment
-VOLT FORGE is fully compatible with zero-config **Vercel** deployment:
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. Import the project in Vercel (framework preset: **Next.js**).
-3. Leave Build Command (`npm run build`) and Output Directory (`.next`) as defaults. No external API keys or environment variables are required for full local-persistence operation.
