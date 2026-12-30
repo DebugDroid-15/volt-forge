@@ -1,6 +1,18 @@
 import { PersistenceAdapter, PlayerProfile } from "@/types/progression";
 
 const STORAGE_KEY = "volt-forge-profile-v1";
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function safeJsonParse(raw: string): unknown {
+  return JSON.parse(raw, (key, value) => {
+    if (FORBIDDEN_KEYS.has(key)) return undefined;
+    return value;
+  });
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 /**
  * LocalStorage persistence adapter (works offline with zero API keys).
@@ -12,9 +24,10 @@ export const localPersistenceAdapter: PersistenceAdapter = {
     if (typeof window === "undefined") return null;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed?.state ?? null;
+      if (!raw || raw.length > 512_000) return null;
+      const parsed = safeJsonParse(raw);
+      if (!isPlainObject(parsed) || !isPlainObject(parsed.state)) return null;
+      return parsed.state as unknown as PlayerProfile;
     } catch {
       return null;
     }

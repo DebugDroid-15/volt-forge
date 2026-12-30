@@ -14,22 +14,30 @@ export function MathFormula({
   displayMode = false,
   className = "",
 }: MathFormulaProps) {
-  const html = useMemo(() => {
+  const rendered = useMemo(() => {
     try {
-      return katex.renderToString(latex, {
+      const html = katex.renderToString(latex, {
         displayMode,
-        throwOnError: false,
+        throwOnError: true,
         strict: false,
+        trust: false,
+        maxExpand: 500,
+        maxSize: 500,
       });
+      return { ok: true as const, html };
     } catch {
-      return latex;
+      return { ok: false as const, html: "" };
     }
   }, [latex, displayMode]);
+
+  if (!rendered.ok) {
+    return <span className={className}>{latex}</span>;
+  }
 
   return (
     <span
       className={className}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: rendered.html }}
     />
   );
 }
